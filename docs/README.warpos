@@ -1,0 +1,56 @@
+WarpUAE for WarpOS (PiStorm / Emu68 26+ with dtoverlay=ppc)
+===========================================================
+
+Toolchain: ppc-warpos-gcc 9.2 + binutils 2.46 (Dennis van der Boon, Aminet
+dev/gcc/ppc-warpos-gcc), Linux x86-64 host, installed in /gg.
+
+Build:     ./build-warpos.sh --disable-jit
+           The result is ../build-warpos/src/uae. Delete ../build-warpos
+           after changing a header: cpuemu_*.o have no dependencies.
+
+Debugging: XCFLAGS=-DUAE_TRACE ./build-warpos.sh ... logs the machine state
+           every 250 frames (-DTRACE_STEP=n), -DUAE_TRACE_DUMP also dumps
+           frames 300, 600 and 1500. The log is always PROGDIR:uae.log.
+
+What the port relies on
+-----------------------
+* OS structures. The SDK headers use natural PPC alignment, the OS uses the
+  68k layout. src/od-amiga/osinc wraps every OS header in #pragma pack(2);
+  configure puts it first on the include path. Do not include OS headers in
+  any other way. libamigawos already uses the 68k layout.
+* Context switches. Every 68k library call is a PPC->68k->PPC round trip:
+  - the display is an ARGB32 buffer, sent with one WritePixelArray per frame
+    (flush_screen_warpos in gfx-amigaos/ami-win.c);
+  - message ports are peeked at before GetMsg;
+  - uae_msleep is WaitTime, time is read with mftb.
+* Only instructions the PPC JIT in Emu68 v26.0 decodes. The one-field mfocrf
+  form is not among them (program exception 0x700), so do not build for
+  POWER4 or later.
+* Mouse grab is an input handler written in 68k machine code (ami-win.c).
+  Click into the window to grab, Ctrl+Left Alt+G to release.
+* main() calls ChangeStack() before anything else.
+
+GUI
+---
+gui-mui/uaegui is a separate 68k MUI program. It edits config files, starts
+uae and controls it through the port "E-UAE" (src/od-amiga/guiport.h). Build it
+with m68k-amigaos-gcc and the MUI 3.8 developer files (gui-mui/Makefile). The
+varargs function MUI_NewObject in inline/muimaster.h must not be inlined
+(__attribute__ ((noinline))), or gcc drops the tags. Do not link with -lamiga:
+its sprintf takes 16 bit integers. HAVE_AGA, HAVE_SOUND and HAVE_AUTOCONFIG
+(make DEFS=-DHAVE_AGA=1) enable the settings for features of the emulator.
+Ctrl+Left Alt+U in the emulator opens the GUI, Right Alt+Help also pauses the
+emulation until the GUI is hidden. If the GUI is not running, it is started.
+
+Test programs
+-------------
+tools-warpos has programs for the emulated Amiga: agatest (with agatest.py),
+audiotest, cdtest, cputime, fstest, mmutest, gamebench (speed of a game while
+the chipset is busy) and showbench. uae -cpubench measures the 68k core alone.
+
+Not done
+--------
+* Threads (td-amigaos). Hard disks work without them, only bsdsocket needs them.
+  The SDK's tasksPPC.h has TASKATTR_NICE and TASKATTR_INHERITR2 one too low
+  compared with powerpc.library in Emu68 (+17/+18, should be +18/+19).
+* The JIT links, but has not been run.
