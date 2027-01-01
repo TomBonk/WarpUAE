@@ -1,0 +1,8 @@
+*.o
+*.a
+gui-mui/uaegui
+tools-warpos/ppcbench
+*.rom
+*.adf
+*.hdf
+*.uss
