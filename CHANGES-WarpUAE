@@ -1,0 +1,70 @@
+Changes of WarpUAE against E-UAE (https://github.com/salass00/e-uae, commit a686c48)
+
+2026-12-29  WarpOS target: first build (OCS/ECS, no JIT, sound or threads)
+2026-12-29  WarpOS: log to PROGDIR:uae.log, optional tracing
+2026-12-29  Keep floppy images in RAM (write-through)
+2026-12-29  WarpOS: mouse grab
+2026-12-29  AmigaOS joystick: do not grab the POTGO bits of unused ports
+2026-12-29  MUI GUI and the message port for it
+2026-12-29  uaegui: own 64K stack, safe exit when E-UAE does not answer, exit trace in uaegui.log
+2026-12-29  uaegui: list .uaerc configurations, too
+2026-12-29  AHI sound without blocking the emulator, GUI page for it
+2026-12-29  README: sound
+2026-12-29  Right Alt+Help: pause and GUI; sound: longer AHI chain when needed, measure the card's speed
+2026-12-29  sound: at most two requests at AHI, as long as the driver's blocks
+2026-12-29  sound: nothing to do while paused
+2026-12-29  No log writes while running, catch up eight frames, longer sound requests
+2026-12-29  STOP: go straight into the interrupt; raise the priority of the 68k task
+2026-12-29  Faster interpreter: opcodes chain by tail calls, direct RAM/ROM access, cycle budget
+2026-12-29  Performance figures in the log, ppcbench
+2026-12-29  Interpreter: opcodes without condition register, XER and branches
+2026-12-29  uae -cpubench: speed of each opcode
+2026-12-29  Do not set SPCFLAG_END_COMPILE without JIT: it kept the opcode chain from ever running
+2026-12-29  AGA: full resolution for hires sprites on lores playfields, AGA in the GUI, test program
+2026-12-29  Hard disks (hardfiles and directories) and fast RAM on WarpOS, without threads
+2026-12-29  Audio: start samples even if the CPU is too fast for the DMA to be off
+2026-12-29  AHI: a pause of the emulator is not a slow sound card; ahi.record writes what is sent to a WAV file
+2026-12-29  Choose the AHI mode and the screen mode with the standard requesters
+2026-12-29  Raised task priority only while the window is active and the emulation runs; write the log when the window loses focus
+2026-12-29  Shorter sound queue (100 ms) with a chosen AHI mode, buffer size in the GUI
+2026-12-29  Own screen: never use an RTG mode with a palette
+2026-12-29  GUI: the screen mode requester only shows true colour modes of the graphics card
+2026-12-30  Cartridges: HRTMon starts, newer HRTMon images, freezer works with direct memory access
+2026-12-30  Picasso96, scaling, sound volume and separation without reopening, drive sounds, savestates with graphics card
+2026-12-30  GUI: cartridge, saved states, graphics card, scaling, volume, drive sounds. Fixes for live changes of the CPU, freezer over Picasso96
+2026-12-30  Display settings without a restart, smooth scaling, scaling in a window, pointer follows, screenshots, key map, autofire
+2026-12-30  Hardfiles made of several files, for disks over 2 GB
+2026-12-30  GUI: disk swapper, new disk images, key map, autofire, pointer, screenshot, larger hardfiles
+2026-12-30  AGA: SSCAN2, tests for FMODE 2 and scan doubling
+2026-12-30  CD drive from image files, Akiko of WinUAE without its thread, CD32 savestates; fix TOD latch in savestates
+2026-12-30  CD32: pad on the numeric pad, GUI pages for CD, extended ROM and Quickstart
+2026-12-30  CDTV controller (from WinUAE, without its thread)
+2026-12-30  GUI: CDTV
+2026-12-30  main.c: header
+2026-12-30  68030, 68060 and the MMU of 68030, 68040 and 68060; speed of the CPU models
+2026-12-30  GUI: 68030, 68060; test programs
+2026-12-30  Cycle-exact 68020 and 68030, approximate times of 68040 and 68060
+2026-12-30  MMU only if asked for (cpu_mmu)
+2026-12-30  New name: WarpUAE 1.0
+2026-12-30  Game pads on USB through Neptune or Poseidon
+2026-12-30  Fastest: CPU clock of a 68020 or more all over the frame, adapted to the free time; panels of border sprites count for the centering
+2026-12-30  The emulator window remembers its position
+2026-12-30  Version 0.8
+2026-12-30  Copper by events, a busy blitter only stops a 68020+ at chip memory; gamebench
+2026-12-30  Fastest: blits have no duration in the free time of a frame
+2026-12-30  Log: where the time of the chipset goes; showbench
+2026-12-30  README.md, docs/README.warpos
+2026-12-30  Safe exit of emulator and GUI in any order; log of the exit
+2026-12-30  uaepad: buffers of aborted USB transfers are never given back
+2026-12-30  syscheck; no SetJoyPortAttrs() in an old lowlevel.library
+2026-12-30  Own driver for USB pads removed: the USB stacks provide them in lowlevel.library
+2026-12-30  Joystick ports: no search for a CD32 pad, which switches the lines of the port
+2026-12-30  Joystick ports: POTGO bits are allocated; syscheck runs before and after the emulator
+2026-12-30  Joystick ports: the lines of the mouse port stay on (right mouse button)
+2026-12-30  syscheck watches the whole session; the joystick port is read 20 seconds later then
+2026-12-30  Joystick ports: no access to lines which belong to another program
+2026-12-30  Joystick ports are only looked at (JOYxDAT, CIAA, POTGOR); lowlevel.library is only asked for USB pads
+2026-12-30  Joystick ports: SetJoyPortAttrs() and ReadJoyPort(0) are not used, they put the mouse behind the driver of a wheel mouse
+2026-12-30  Own RTG screen: always visible as a whole, no autoscroll at the border
+2026-12-30  Centering: a mouse pointer at the border does not move the picture any more
+2026-12-31  Picasso96: the screen of the graphics card comes back after a program with a normal Amiga screen
